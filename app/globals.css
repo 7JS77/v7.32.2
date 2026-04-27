@@ -1,0 +1,237 @@
+/* =============================================================================
+   globals.css — v7.32.0
+   "Institutional Ivory" Light Mode via CSS Custom Properties
+
+   Architecture:
+     :root                                    → Dark ("Aurexon Obsidian")
+     @media (prefers-color-scheme: light)     → Light ("Institutional Ivory")
+
+   Tailwind color utilities reference var(--color-*) tokens defined in
+   tailwind.config.ts — zero dark: classes needed in component files.
+   ============================================================================= */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================================================
+   CSS CUSTOM PROPERTIES
+   ============================================================================= */
+@layer base {
+
+  /* ── Default: Dark Mode ("Aurexon Obsidian") ─────────────────────────────── */
+  :root {
+    --color-bg-main:    #0A0B0D;
+    --color-bg-surface: #111318;
+    --color-bg-card:    #181C22;
+    --color-bg-card-2:  #1E2330;
+    --color-bg-card-3:  #252B38;
+
+    --color-text-main:      #E8E4DC;
+    --color-text-secondary: #9B9689;
+    --color-text-tertiary:  #7A7873;
+    --color-text-muted:     #3E3C39;
+
+    --color-border:        rgba(200,169,110,0.13);
+    --color-border-subtle: rgba(255,255,255,0.06);
+    --color-border-muted:  rgba(255,255,255,0.08);
+
+    --color-gold:       #C8A96E;
+    --color-gold-hover: #E9C176;
+    --color-gold-dark:  #8B7040;
+
+    --color-success: #3DAA72;
+    --color-error:   #C05050;
+    --color-warning: #E8A830;
+    --color-info:    #5A9BC8;
+
+    --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+    --font-syne:      'Syne', -apple-system, sans-serif;
+    --font-jetbrains: 'JetBrains Mono', monospace;
+  }
+
+  /* ── Light Mode: "Institutional Ivory" ───────────────────────────────────── */
+  @media (prefers-color-scheme: light) {
+    :root {
+      --color-bg-main:    #F9F8F4;
+      --color-bg-surface: #F3F1EB;
+      --color-bg-card:    #EFECE5;
+      --color-bg-card-2:  #E8E4DC;
+      --color-bg-card-3:  #DDD9D0;
+
+      --color-text-main:      #1A1C23;
+      --color-text-secondary: #4A4740;
+      --color-text-tertiary:  #6B6860;
+      --color-text-muted:     #9B9689;
+
+      --color-border:        #D8D4CC;
+      --color-border-subtle: rgba(26,28,35,0.10);
+      --color-border-muted:  rgba(26,28,35,0.14);
+
+      --color-gold:       #B28F4A;
+      --color-gold-hover: #8B7040;
+      --color-gold-dark:  #7A6235;
+
+      --color-success: #2E8055;
+      --color-error:   #A03030;
+      --color-warning: #C07820;
+      --color-info:    #3A78A8;
+    }
+  }
+
+  /* ── Base resets ──────────────────────────────────────────────────────────── */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: var(--font-syne);
+    background-color: var(--color-bg-main);
+    color: var(--color-text-main);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  ::selection { background-color: var(--color-gold); color: var(--color-bg-main); }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--color-bg-main); }
+  ::-webkit-scrollbar-thumb { background: var(--color-gold-dark); border-radius: 2px; }
+
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+  :focus:not(:focus-visible) { outline: none; }
+}
+
+/* =============================================================================
+   COMPONENT CLASSES
+   ============================================================================= */
+@layer components {
+  .skip-link {
+    @apply absolute -top-full left-2 z-[9999] bg-gold text-ink font-body text-xs
+           font-bold tracking-wider uppercase px-4 py-3 transition-all;
+  }
+  .skip-link:focus { @apply top-2; }
+
+  .btn-primary {
+    @apply inline-block px-5 py-3 bg-gold text-ink font-body text-xs font-bold
+           tracking-wider uppercase transition-all duration-fast
+           hover:bg-gold-hover active:scale-95 focus-visible:outline-2;
+  }
+  .btn-outline {
+    @apply inline-block px-5 py-3 bg-transparent text-gold border border-gold-dark
+           font-body text-xs font-bold tracking-wider uppercase transition-all
+           duration-fast hover:border-gold hover:text-gold-hover active:scale-95;
+  }
+  .btn-text {
+    @apply inline-block px-4 py-3 bg-transparent text-text-secondary font-body
+           text-sm font-semibold transition-colors duration-fast hover:text-gold;
+  }
+
+  .section-eyebrow {
+    @apply inline-flex items-center gap-3 text-xs font-bold tracking-ultra uppercase text-gold mb-4;
+  }
+  .section-eyebrow::before { content: ''; @apply block w-5 h-px bg-gold; }
+
+  .section-title    { @apply font-display text-4xl font-light leading-tight text-text-primary mb-3; }
+  .section-subtitle { @apply text-base leading-relaxed text-text-secondary max-w-2xl mb-12; }
+
+  .data-disclaimer      { @apply flex items-start gap-3 bg-black/10 border border-border-subtle p-3 mt-4; }
+  .data-disclaimer-text { @apply text-xs leading-snug text-text-tertiary font-mono; }
+
+  .form-label { @apply block text-xs font-bold tracking-wider uppercase text-text-secondary mb-2; }
+  .form-input {
+    @apply w-full bg-ink-4 border border-border-subtle text-text-primary font-body text-sm
+           px-4 py-3 outline-none transition-colors duration-fast
+           focus:border-gold-dark placeholder:text-text-muted;
+  }
+  .form-input.error { @apply border-error; }
+  .form-error       { @apply text-xs text-error mt-1 min-h-4; }
+
+  .live-dot {
+    @apply flex items-center gap-2 text-xs font-bold tracking-wider uppercase text-success;
+  }
+  .live-dot::before {
+    content: '';
+    @apply block w-1.5 h-1.5 rounded-full bg-success animate-pulse-gold;
+  }
+
+  .card-border    { @apply border border-border-default; }
+  .skeleton       { @apply animate-pulse bg-ink-4 rounded-sm; }
+  .badge-delayed  { @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-mono font-semibold text-warning bg-warning/10; }
+  .badge-daily    { @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-mono font-semibold text-info bg-info/10; }
+}
+
+/* =============================================================================
+   UTILITIES
+   ============================================================================= */
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .gradient-radial-gold {
+    background: radial-gradient(circle, rgba(200,169,110,0.07) 0%, transparent 68%);
+  }
+  /* Both utilities share the consolidated fadeSlideUp keyframe (audit fix v7.32) */
+  .animate-fade-in  { animation: fadeSlideUp 0.65s ease-out forwards; will-change: transform, opacity; }
+  .animate-slide-up { animation: fadeSlideUp 0.65s ease-out forwards; will-change: transform, opacity; }
+}
+
+/* =============================================================================
+   KEYFRAMES  (fadeIn + slideUp were identical in v7.30 — consolidated v7.32)
+   ============================================================================= */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ticker-scroll {
+  animation: ticker-scroll 60s linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+.ticker-scroll:hover { animation-play-state: paused; }
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.checklist-item { opacity: 0; transform: translateX(14px); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
+.checklist-item.visible { opacity: 1; transform: translateX(0); }
+
+.toast-enter { animation: toastEnter 0.25s ease-out forwards; will-change: transform, opacity; }
+.toast-exit  { animation: toastExit  0.25s ease-in  forwards; will-change: transform, opacity; }
+@keyframes toastEnter { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes toastExit  { from { opacity: 1; transform: translateX(0); }   to { opacity: 0; transform: translateX(20px); } }
+
+.cookie-slide-up { animation: cookieSlideUp 0.4s ease-out forwards; will-change: transform, opacity; }
+@keyframes cookieSlideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+@media (max-width: 768px) {
+  .responsive-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .responsive-table-wrap table { min-width: 560px; }
+  .sticky-col { position: sticky; left: 0; background: var(--color-bg-card); z-index: 1; }
+}
+
+/* =============================================================================
+   TASK 2 — BUILDER.IO FORTRESS
+   Prevents Builder.io blocks from overriding the Aurexon brand aesthetic.
+   ============================================================================= */
+
+/* Enforce brand font stack on every element inside a Builder-rendered block */
+.builder-component * {
+  font-family: inherit !important;
+  line-height: inherit;
+}
+
+/* Strip rogue border-radius from Builder button-like anchors.
+   Aurexon design language is sharp-edged (border-radius: 0). */
+.builder-component a[role="button"],
+.builder-component [class*="builder-button"],
+.builder-component [data-builder-component] a {
+  border-radius: 0 !important;
+}
+
+/* Prevent Builder's wrapper divs leaking opaque backgrounds in dark mode */
+.builder-component > div[class^="builder-blocks"] {
+  background: transparent !important;
+}
